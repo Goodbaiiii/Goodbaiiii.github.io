@@ -1,922 +1,305 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <!-- title -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Junle Li is a Computer Science PhD student researching trustworthy human–AI interaction, usable security, XR authentication, and trustworthy AI."
+    />
+    <meta name="author" content="Junle Li" />
+    <link rel="canonical" href="https://www.junle.fun/" />
+    <link rel="icon" href="./assets/favicon.ico" />
+    <link rel="stylesheet" href="./academic.css" />
 
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="Junle Li" />
+    <meta property="og:title" content="Junle Li — Trustworthy Human–AI Interaction" />
+    <meta
+      property="og:description"
+      content="Usable security · XR authentication · Trustworthy AI"
+    />
+    <meta property="og:url" content="https://www.junle.fun/" />
+    <meta property="og:image" content="https://www.junle.fun/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Junle Li — Trustworthy Human–AI Interaction" />
 
-    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Junle Li — Trustworthy Human–AI Interaction" />
+    <meta
+      name="twitter:description"
+      content="Usable security · XR authentication · Trustworthy AI"
+    />
+    <meta name="twitter:image" content="https://www.junle.fun/og.png" />
 
-<!-- keywords -->
+    <title>Junle Li — Trustworthy Human–AI Interaction</title>
 
-
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <meta name="author" content="John Doe">
-    <meta name="renderer" content="webkit">
-    <meta name="copyright" content="John Doe">
-    
-        <meta name="keywords" content="hexo,hexo-theme,hexo-blog">
-    
-    <meta name="description" content="">
-    <meta property="og:type" content="website">
-<meta property="og:title" content="Hexo">
-<meta property="og:url" content="http://example.com/index.html">
-<meta property="og:site_name" content="Hexo">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="John Doe">
-<meta name="twitter:card" content="summary">
-    <meta http-equiv="Cache-control" content="no-cache">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <link rel="icon" href="/assets/favicon.ico">
-    
-    <title>Junle Li</title>
-    <!-- /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
-/* This file is meant as a standalone workflow for
-- testing support for link[rel=preload]
-- enabling async CSS loading in browsers that do not support rel=preload
-- applying rel preload css once loaded, whether supported or not.
-*/ -->
-<script>
-    (function (w) {
-        'use strict'
-        // rel=preload support test
-        if (!w.loadCSS) {
-            w.loadCSS = function () {}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Junle Li",
+        "alternateName": "李骏乐",
+        "url": "https://www.junle.fun/",
+        "sameAs": [
+          "https://scholar.google.com/citations?user=RtuIdiIAAAAJ&hl=en",
+          "https://www.linkedin.com/in/junleli"
+        ],
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Glasgow"
         }
-        // define on the loadCSS obj
-        var rp = (loadCSS.relpreload = {})
-        // rel=preload feature support test
-        // runs once and returns a function for compat purposes
-        rp.support = (function () {
-            var ret
-            try {
-                ret = w.document.createElement('link').relList.supports('preload')
-            } catch (e) {
-                ret = false
-            }
-            return function () {
-                return ret
-            }
-        })()
-
-        // if preload isn't supported, get an asynchronous load by using a non-matching media attribute
-        // then change that media back to its intended value on load
-        rp.bindMediaToggle = function (link) {
-            // remember existing media attr for ultimate state, or default to 'all'
-            var finalMedia = link.media || 'all'
-
-            function enableStylesheet() {
-                link.media = finalMedia
-            }
-
-            // bind load handlers to enable media
-            if (link.addEventListener) {
-                link.addEventListener('load', enableStylesheet)
-            } else if (link.attachEvent) {
-                link.attachEvent('onload', enableStylesheet)
-            }
-
-            // Set rel and non-applicable media type to start an async request
-            // note: timeout allows this to happen async to let rendering continue in IE
-            setTimeout(function () {
-                link.rel = 'stylesheet'
-                link.media = 'only x'
-            })
-            // also enable media after 3 seconds,
-            // which will catch very old browsers (android 2.x, old firefox) that don't support onload on link
-            setTimeout(enableStylesheet, 3000)
-        }
-
-        // loop through link elements in DOM
-        rp.poly = function () {
-            // double check this to prevent external calls from running
-            if (rp.support()) {
-                return
-            }
-            var links = w.document.getElementsByTagName('link')
-            for (var i = 0; i < links.length; i++) {
-                var link = links[i]
-                // qualify links to those with rel=preload and as=style attrs
-                if (
-                    link.rel === 'preload' &&
-                    link.getAttribute('as') === 'style' &&
-                    !link.getAttribute('data-loadcss')
-                ) {
-                    // prevent rerunning on link
-                    link.setAttribute('data-loadcss', true)
-                    // bind listeners to toggle media back
-                    rp.bindMediaToggle(link)
-                }
-            }
-        }
-
-        // if unsupported, run the polyfill
-        if (!rp.support()) {
-            // run once at least
-            rp.poly()
-
-            // rerun poly on an interval until onload
-            var run = w.setInterval(rp.poly, 500)
-            if (w.addEventListener) {
-                w.addEventListener('load', function () {
-                    rp.poly()
-                    w.clearInterval(run)
-                })
-            } else if (w.attachEvent) {
-                w.attachEvent('onload', function () {
-                    rp.poly()
-                    w.clearInterval(run)
-                })
-            }
-        }
-
-        // commonjs
-        if (typeof exports !== 'undefined') {
-            exports.loadCSS = loadCSS
-        } else {
-            w.loadCSS = loadCSS
-        }
-    })(typeof global !== 'undefined' ? global : this)
-</script>
-
-    <style type="text/css">
-    @font-face {
-        font-family: 'Oswald-Regular';
-        src: url("/font/Oswald-Regular.ttf");
-    }
-
-    body {
-        margin: 0;
-    }
-
-    header,
-    footer,
-    .back-top,
-    .sidebar,
-    .container,
-    .site-intro-meta,
-    .toc-wrapper {
-        display: none;
-    }
-
-    .site-intro {
-        position: relative;
-        z-index: 3;
-        width: 100%;
-        /* height: 50vh; */
-        overflow: hidden;
-    }
-
-    .site-intro-placeholder {
-        position: absolute;
-        z-index: -2;
-        top: 0;
-        left: 0;
-        width: calc(100% + 300px);
-        height: 100%;
-        background: repeating-linear-gradient(-45deg, #444 0, #444 80px, #333 80px, #333 160px);
-        background-position: center center;
-        transform: translate3d(-226px, 0, 0);
-        animation: gradient-move 2.5s ease-out 0s infinite;
-    }
-
-    @keyframes gradient-move {
-        0% {
-            transform: translate3d(-226px, 0, 0);
-        }
-        100% {
-            transform: translate3d(0, 0, 0);
-        }
-    }
-</style>
-
-    <link rel="preload" href="/css/style.css?v=20211217" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="/css/dark.css?v=20211217" as="style">
-    <link rel="stylesheet" href="/css/dark.css">
-    <link rel="stylesheet" href="/css/mobile.css?v=20211217" media="(max-width: 960px)">
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" as="script">
-    <link rel="preload" href="/scripts/main.js?v=20211217" as="script">
-    <link rel="preload" href="/scripts/dark.js?v=20211217" as="script">
-    <link rel="preload" href="/font/Oswald-Regular.ttf" as="font" crossorigin>
-    <link rel="preload" href="https://at.alicdn.com/t/font_327081_1dta1rlogw17zaor.woff" as="font" crossorigin>
-    <!-- algolia -->
-    
-    <!-- 百度统计  -->
-    
-    <!-- Google tag (gtag.js) -->
-    
-
-<meta name="generator" content="Hexo 7.1.1"><link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
-</head>
-
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
-    <script type="text/javascript">
-        if (typeof window.$ == undefined) {
-            console.warn('jquery load from jsdelivr failed, will load local script')
-            document.write('<script src="/lib/jquery.min.js" />')
-        }
-    </script>
-    
-        <body class="home-body">
-    
-        <!-- header -->
-        <header class="header header-mobile index-header">
-    <!-- top read progress line -->
-    <div class="header-element">
-        <div class="read-progress"></div>
-    </div>
-    <!-- sidebar menu button -->
-    <div class="header-element">
-        
-            <div class="header-sidebar-menu">
-        
-            
-                <div style="padding-left: 1px;">&#xe775;</div>
-            
-        </div>
-    </div>
-    <!-- header actions -->
-    <div class="header-actions">
-        <!-- theme mode switch button -->
-        <span class="header-theme-btn header-element">
-            <i class="fas fa-adjust"></i>
-        </span>
-        <!-- back to home page text -->
-        <span class="home-link header-element">
-            <a href=/>Junle's Studio.</a>
-        </span>
-    </div>
-    <!-- toggle banner for post layout -->
-    
-</header>
-
-        <!-- fixed footer -->
-        <footer class="footer-fixed index-footer-fixed">
-    <!-- back to top button -->
-    <div class="footer-fixed-element">
-        
-            <div class="back-top back-top-hidden">
-        
-        
-            <div>&#xe639;</div>
-        
-        </div>
-    </div>
-</footer>
-
-        <!-- wrapper -->
-        <div class="wrapper">
-            <div class="site-intro" style="
-
-
-
-
-
-
-
-    height:50vh;
-
-">
-    
-    <!-- 主页  -->
-    
-        
-    <!-- 文章页  -->
-    
-    <div class="site-intro-placeholder"></div>
-    <div class="site-intro-img" style="background-image: url(/intro/index-bg.jpg)"></div>
-    <div class="site-intro-meta">
-        <!-- 标题  -->
-        <h1 class="intro-title">
-            <!-- 主页  -->
-            
-                Junle's Studio.
-            <!-- 文章页  -->
-            
-        </h1>
-        <!-- 副标题 -->
-        <p class="intro-subtitle">
-            <!-- 主页副标题  -->
-            
-                
-                    it's better to burn out than to fade away
-                
-            <!-- 文章页  -->
-            
-        </p>
-        <!-- 文章页 meta -->
-        
-    </div>
-</div>
-
-            <script>
-  // get user agent
-  function getBrowserVersions() {
-    var u = window.navigator.userAgent
-    return {
-      userAgent: u,
-      trident: u.indexOf('Trident') > -1, //IE内核
-      presto: u.indexOf('Presto') > -1, //opera内核
-      webKit: u.indexOf('AppleWebKit') > -1, //苹果、谷歌内核
-      gecko: u.indexOf('Gecko') > -1 && u.indexOf('KHTML') == -1, //火狐内核
-      mobile: !!u.match(/AppleWebKit.*Mobile.*/), //是否为移动终端
-      ios: !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/), //ios终端
-      android: u.indexOf('Android') > -1 || u.indexOf('Linux') > -1, //android终端或者uc浏览器
-      iPhone: u.indexOf('iPhone') > -1 || u.indexOf('Mac') > -1, //是否为iPhone或者安卓QQ浏览器
-      iPad: u.indexOf('iPad') > -1, //是否为iPad
-      webApp: u.indexOf('Safari') == -1, //是否为web应用程序，没有头部与底部
-      weixin: u.indexOf('MicroMessenger') == -1, //是否为微信浏览器
-      uc: u.indexOf('UCBrowser') > -1, //是否为android下的UC浏览器
-    }
-  }
-  var browser = {
-    versions: getBrowserVersions(),
-  }
-  console.log('userAgent: ' + browser.versions.userAgent)
-
-  // callback
-  function fontLoaded() {
-    console.log('font loaded')
-    if (document.getElementsByClassName('site-intro-meta')) {
-      document
-        .getElementsByClassName('intro-title')[0]
-        .classList.add('intro-fade-in')
-      document
-        .getElementsByClassName('intro-subtitle')[0]
-        .classList.add('intro-fade-in')
-      var postIntros = document.getElementsByClassName('post-intros')[0]
-      if (postIntros) {
-        postIntros.classList.add('post-fade-in')
       }
-    }
-  }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="topbar-name" href="#about">Junle Li <span>/ 李骏乐</span></a>
+        <nav aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#news">News</a>
+          <a href="#publications">Publications</a>
+          <a href="#experience">Experience</a>
+          <a href="#activities">Activities</a>
+        </nav>
+      </div>
+    </header>
 
-  // UC不支持跨域，所以直接显示
-  function asyncCb() {
-    if (browser.versions.uc) {
-      console.log('UCBrowser')
-      fontLoaded()
-    } else {
-      WebFont.load({
-        custom: {
-          families: ['Oswald-Regular'],
-        },
-        loading: function () {
-          // 所有字体开始加载
-          // console.log('font loading');
-        },
-        active: function () {
-          // 所有字体已渲染
-          fontLoaded()
-        },
-        inactive: function () {
-          // 字体预加载失败，无效字体或浏览器不支持加载
-          console.log('inactive: timeout')
-          fontLoaded()
-        },
-        timeout: 5000, // Set the timeout to two seconds
-      })
-    }
-  }
-
-  function asyncErr() {
-    console.warn('script load from CDN failed, will load local script')
-  }
-
-  // load webfont-loader async, and add callback function
-  function async(u, cb, err) {
-    var d = document,
-      t = 'script',
-      o = d.createElement(t),
-      s = d.getElementsByTagName(t)[0]
-    o.src = u
-    if (cb) {
-      o.addEventListener(
-        'load',
-        function (e) {
-          cb(null, e)
-        },
-        false
-      )
-    }
-    if (err) {
-      o.addEventListener(
-        'error',
-        function (e) {
-          err(null, e)
-        },
-        false
-      )
-    }
-    s.parentNode.insertBefore(o, s)
-  }
-
-  var asyncLoadWithFallBack = function (arr, success, reject) {
-    var currReject = function () {
-      reject()
-      arr.shift()
-      if (arr.length) async(arr[0], success, currReject)
-    }
-
-    async(arr[0], success, currReject)
-  }
-
-  asyncLoadWithFallBack(
-    [
-      'https://cdn.jsdelivr.net/npm/webfontloader@1.6.28/webfontloader.min.js',
-      'https://cdn.bootcss.com/webfont/1.6.28/webfontloader.js',
-      "/lib/webfontloader.min.js",
-    ],
-    asyncCb,
-    asyncErr
-  )
-</script>
-
-            <img class="loading" src="/assets/loading.svg" style="display: block; margin: 6rem auto 0 auto; width: 6rem; height: 6rem;" />
-            <div class="container container-unloaded">
-                <main class="main index-page">
-    
-        
-        
-        
-        
-            
-        
-        <article class="index-post">
-            <a class="abstract-title" href="/2024/04/03/Armpass/">
-                
-                <span class="abstract-title-text">SwipePass</span>
+    <main class="academic-layout">
+      <aside class="profile" aria-label="Profile">
+        <div class="profile-photo-frame">
+          <img
+            class="profile-photo"
+            src="./junle-li.jpg"
+            alt="Portrait of Junle Li"
+            width="960"
+            height="960"
+            decoding="async"
+          />
+        </div>
+        <div class="profile-copy">
+          <h1>Junle Li</h1>
+          <p class="profile-chinese">李骏乐</p>
+          <p class="profile-role">
+            PhD Student in Computer Science<br />
+            University of Glasgow
+          </p>
+          <p class="profile-location">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Glasgow, United Kingdom
+          </p>
+          <div class="profile-links">
+            <a href="mailto:3115587L@student.gla.ac.uk">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              Email
             </a>
-            <div class="abstract-content">
-                IntroductionThe emergence of the Internet of Things (IoT) has popularized the use of swipe card-based authentication for tasks like access control and payments. However, this convenience comes with the risk of theft, posing potential privacy and security concerns. Traditional solutions, such as c...
-            </div>
-            <!-- read more -->
-            
-            <div class="abstract-post-meta">
-                <!-- date -->
-                <div class="abstract-date" title="Last updated: 2024/04/03">
-                    <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2024/04/03</span>
-                </div>
-                <!-- tags -->
-                
-                    <div class= abstract-tags >
-    
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags="Project">Project</a>
-    
-</div>
-
-                
-            </div>
-        </article>
-        <div class="index-post-divider"></div>
-    
-        
-        
-        
-        
-            
-        
-        <article class="index-post">
-            <a class="abstract-title" href="/2024/04/03/LLM-driven-robot-security/">
-                
-                <span class="abstract-title-text">LLM-driven robot security</span>
+            <a
+              href="https://scholar.google.com/citations?user=RtuIdiIAAAAJ&amp;hl=en"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5Z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              Google Scholar
             </a>
-            <div class="abstract-content">
-                IntroductionAs Embodied AI has gaining increasing popularity, tremendous impressive works have explored the brand new field of LLM-driven robot, like VoxPoser from FeiFei Li et al.,SayCan from Google. The highlight of this type of robot exists in the decision making by  large AI model, ranging fr...
-            </div>
-            <!-- read more -->
-            
-            <div class="abstract-post-meta">
-                <!-- date -->
-                <div class="abstract-date" title="Last updated: 2024/04/03">
-                    <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2024/04/03</span>
-                </div>
-                <!-- tags -->
-                
-                    <div class= abstract-tags >
-    
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags="Project">Project</a>
-    
-</div>
-
-                
-            </div>
-        </article>
-        <div class="index-post-divider"></div>
-    
-        
-        
-        
-        
-            
-        
-        <article class="index-post">
-            <a class="abstract-title" href="/2024/03/22/Start%20up/">
-                
-                <span class="abstract-title-text">Start up</span>
+            <a href="https://www.linkedin.com/in/junleli" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              LinkedIn
             </a>
-            <div class="abstract-content">
-                Welcome to Junle’s Studio! Something more detail about this page will be illustrated in this post.
-IntroductionThis page works as a recording of what i’ m doing and what i’ m enjoying. I will upload some of my previous work and life tracking. Generally, it combines the usage of a research lab and...
+          </div>
+        </div>
+      </aside>
+
+      <div class="academic-content">
+        <section id="about" class="academic-section">
+          <h2>About Me</h2>
+          <p>
+            I am a Computer Science PhD student at the
+            <a href="https://www.gla.ac.uk/">University of Glasgow</a>, funded by the UKRI Centre
+            for Doctoral Training in Socially Intelligent Artificial Agents. I am advised by
+            <a href="https://mkhamis.com/">Prof. Mohamed Khamis</a> and
+            <a href="https://matchollet.github.io/">Dr. Mathieu Chollet</a>.
+          </p>
+          <p>
+            My research focuses on <strong>trustworthy human–AI interaction</strong> at the
+            intersection of usable security and trustworthy AI. I investigate predictive world
+            models of user behaviour for adaptive biometric sensing and authentication in XR,
+            combining computer vision with simulation to model behavioural dynamics and evaluate
+            robustness across users, tasks, and environments.
+          </p>
+          <p>
+            I also develop verification-based methods for embodied AI, autonomous agents, and large
+            language models. Before my PhD, I worked as a research assistant under the supervision of
+            <a href="https://personal.hkust-gz.edu.cn/zhongbingzhuo/">Prof. Bingzhuo Zhong</a> at
+            HKUST (Guangzhou).
+          </p>
+        </section>
+
+        <section id="news" class="academic-section">
+          <h2>News</h2>
+          <ul class="news-list">
+            <li>
+              <time datetime="2026">2026</time>
+              <span>AutoSafeLTL was selected for an oral presentation at IJCNN 2026 and nominated for Best Paper.</span>
+            </li>
+            <li>
+              <time datetime="2026">2026</time>
+              <span>Received the IEEE CIS Travel Grant and the CDSAI Conference and Training Fund.</span>
+            </li>
+            <li>
+              <time datetime="2025">2025</time>
+              <span>Joined the University of Glasgow as a PhD student in the UKRI Social AI CDT.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="research" class="academic-section">
+          <h2>Selected Research</h2>
+          <div class="research-list">
+            <article>
+              <h3>XR Authentication &amp; Behavioural Sensing</h3>
+              <p class="item-meta">Trustworthy human–AI interaction · Usable security</p>
+              <p>
+                Predictive world models of user behaviour for adaptive biometric sensing and
+                authentication in XR, combining computer vision with simulation to study robustness
+                across users, tasks, and environments.
+              </p>
+            </article>
+            <article>
+              <h3>Reliable Autonomous Agents</h3>
+              <p class="item-meta">Runtime monitoring · Objective verification</p>
+              <p>
+                Verification-based methods for embodied AI and autonomous agents, including
+                contract-first execution, independent outcome verification, and auditable traces.
+              </p>
+            </article>
+            <article>
+              <h3>AutoSafeLTL</h3>
+              <p class="item-meta">Large language models · Formal specification generation</p>
+              <p>
+                A self-supervised framework for translating natural-language safety requirements
+                into formally checkable LTL specifications using model training and automated
+                verification.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="publications" class="academic-section">
+          <h2>Publications</h2>
+          <ol class="publication-list">
+            <li>
+              <span class="publication-index">[1]</span>
+              <div>
+                <h3>Automatic Generation of Safety-Compliant Linear Temporal Logic via Large Language Models: A Self-Supervised Framework</h3>
+                <p class="publication-authors"><strong>Junle Li</strong>, Bingzhuo Zhong, et al.</p>
+                <p class="publication-venue">
+                  <em>International Joint Conference on Neural Networks (IJCNN), 2026</em>
+                  <span>Oral Presentation · Best Paper Nominee</span>
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="education" class="academic-section">
+          <h2>Education</h2>
+          <dl class="timeline">
+            <div>
+              <dt>2025–2029</dt>
+              <dd>
+                <strong>PhD in Computer Science</strong>
+                <span>University of Glasgow · UKRI Social AI CDT</span>
+              </dd>
             </div>
-            <!-- read more -->
-            
-            <div class="abstract-post-meta">
-                <!-- date -->
-                <div class="abstract-date" title="Last updated: 2024/03/22">
-                    <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2024/03/22</span>
-                </div>
-                <!-- tags -->
-                
-                    <div class= abstract-tags >
-    
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags="Log">Log</a>
-    
-</div>
-
-                
+            <div>
+              <dt>2021–2025</dt>
+              <dd>
+                <strong>BEng in Information Security</strong>
+                <span>Northwestern Polytechnical University</span>
+              </dd>
             </div>
-        </article>
-        <div class="index-post-divider"></div>
-    
-        
-        
-        
-        
-            
-        
-        <article class="index-post">
-            <a class="abstract-title" href="/2024/03/21/hello-world/">
-                
-                <span class="abstract-title-text">Hello World</span>
-            </a>
-            <div class="abstract-content">
-                Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
-Quick StartCreate a new post1$ hexo new &quot;My New Post&quot;
+          </dl>
+        </section>
 
-More info: Writing
-Run server1$ hexo ...
+        <section id="experience" class="academic-section">
+          <h2>Research Experience</h2>
+          <dl class="timeline">
+            <div>
+              <dt>2025–present</dt>
+              <dd>
+                <strong>PhD Researcher, University of Glasgow</strong>
+                <span>Trustworthy human–AI interaction, XR biometric authentication, computer vision, and behavioural modelling.</span>
+              </dd>
             </div>
-            <!-- read more -->
-            
-            <div class="abstract-post-meta">
-                <!-- date -->
-                <div class="abstract-date" title="Last updated: 2024/03/21">
-                    <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2024/03/21</span>
-                </div>
-                <!-- tags -->
-                
+            <div>
+              <dt>2023–2025</dt>
+              <dd>
+                <strong>Research Assistant, HKUST (Guangzhou)</strong>
+                <span>Trustworthy AI, browser-agent reliability, runtime monitoring, and formal verification.</span>
+              </dd>
             </div>
-        </article>
-        <div class="index-post-divider"></div>
-    
-    <!-- paginator  -->
-    
-</main>
-
-                <!-- profile -->
-                
-                    <div class="profile">
-    <img class="profile-avatar" alt="avatar" src= /avatar/goodbai.jpg />
-    <div class="profile-name">Junle Li</div>
-    
-        <div class="profile-signature">
-            witness me
-        </div>
-    
-    
-        <div class="profile-social">
-            
-    
-        
-            
-                <a href="mailto:LiJunle-@outlook.com" class="iconfont-archer email" title=email ></a>
-            
-        
-    
-        
-            
-                <a href="https://github.com/Goodbaiiii" class="iconfont-archer github" target="_blank" title=github></a>
-            
-        
-    
-        
-            
-                <span class="iconfont-archer wechat" title=wechat>
-                    
-                    <img class="profile-qr" src="/assets/qr.jpg" />
-                </span>
-            
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-            
-                <a href="/atom.xml" class="iconfont-archer rss" target="_blank" title=rss></a>
-            
-        
-    
-
-
-        </div>
-    
-    
-    
-        <div class="profile-link-item">
-            <a href="/about" class="about-me">
-                
-                ABOUT ME
-            </a>
-        </div>
-    
-    
-    
-</div>
-
-                
+            <div>
+              <dt>2025</dt>
+              <dd>
+                <strong>Data Science Intern, Transwarp Technology</strong>
+                <span>Built a financial knowledge graph and GraphRAG pipeline for traceable market-information analysis.</span>
+              </dd>
             </div>
-            <footer class="footer footer-unloaded">
-    <!-- social  -->
-    
-        <div class="social">
-            
-    
-        
-            
-                <a href="mailto:LiJunle-@outlook.com" class="iconfont-archer email" title=email ></a>
-            
-        
-    
-        
-            
-                <a href="https://github.com/Goodbaiiii" class="iconfont-archer github" target="_blank" title=github></a>
-            
-        
-    
-        
-            
-                <span class="iconfont-archer wechat" title=wechat>
-                    
-                    <img class="profile-qr" src="/assets/qr.jpg" />
-                </span>
-            
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-            
-                <a href="/atom.xml" class="iconfont-archer rss" target="_blank" title=rss></a>
-            
-        
-    
+            <div>
+              <dt>2023–2024</dt>
+              <dd>
+                <strong>Research Intern, Tsinghua University (Shenzhen) &amp; Winter@AIR</strong>
+                <span>GNN-based binary program analysis and LLM-guided robot navigation with ROS and Gazebo.</span>
+              </dd>
+            </div>
+          </dl>
+        </section>
 
+        <section id="activities" class="academic-section">
+          <h2>Academic Activities</h2>
+          <div class="activity-columns">
+            <div>
+              <h3>Service</h3>
+              <ul>
+                <li>AAAI 2026 Program Committee</li>
+                <li>IJCNN 2026 Reviewer</li>
+                <li>MUM 2027 Visa Chair</li>
+                <li>Invited speaker, Turing PhD Student Presentations &amp; Networking Day</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Awards</h3>
+              <ul>
+                <li>IEEE CIS Travel Grant, 2026</li>
+                <li>CDSAI Conference and Training Fund, 2026</li>
+                <li>National First Prize, Information Security Contest</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-        </div>
-    
-    <!-- powered by Hexo  -->
-    <div class="copyright">
-        <span id="hexo-power">Powered by <a href="https://hexo.io/" target="_blank">Hexo</a></span><span class="iconfont-archer power">&#xe635;</span><span id="theme-info">theme <a href="https://github.com/fi3ework/hexo-theme-archer" target="_blank">Archer</a></span>
-    </div>
-    <!-- website approve for Chinese user -->
-    
-    <!-- 不蒜子  -->
-    
-        <div class="busuanzi-container">
-            
-             
-                <span id="busuanzi_container_site_pv">PV: <span id="busuanzi_value_site_pv"></span> :)</span>
-            
-        </div>
-    	
-</footer>
-
-        </div>
-        <!-- toc -->
-        
-        <!-- sidebar -->
-        <div class="sidebar sidebar-hide">
-    <ul class="sidebar-tabs sidebar-tabs-active-0">
-        <li class="sidebar-tab-archives"><span class="iconfont-archer">&#xe67d;</span><span class="tab-name">Archive</span></li>
-        <li class="sidebar-tab-tags"><span class="iconfont-archer">&#xe61b;</span><span class="tab-name">Tag</span></li>
-        <li class="sidebar-tab-categories"><span class="iconfont-archer">&#xe666;</span><span class="tab-name">Cate</span></li>
-    </ul>
-    <div class="sidebar-content sidebar-content-show-archive">
-        <div class="sidebar-panel-archives">
-    <!-- 在 ejs 中将 archive 按照时间排序 -->
-    
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-    
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-    
-    
-    
-    
-    <div class="total-and-search">
-        <div class="total-archive">
-        Total : 4
-        </div>
-        <!-- search  -->
-        
-    </div>
-    
-    <div class="post-archive">
-    
-        
-            
-            
-            <div class="archive-year"> 2024 </div>
-            <ul class="year-list">
-            
-        
-        <li class="archive-post-item">
-            <span class="archive-post-date">04/03</span>
-            <a class="archive-post-title" href="/2024/04/03/Armpass/">SwipePass</a>
-        </li>
-    
-        
-        <li class="archive-post-item">
-            <span class="archive-post-date">04/03</span>
-            <a class="archive-post-title" href="/2024/04/03/LLM-driven-robot-security/">LLM-driven robot security</a>
-        </li>
-    
-        
-        <li class="archive-post-item">
-            <span class="archive-post-date">03/22</span>
-            <a class="archive-post-title" href="/2024/03/22/Start%20up/">Start up</a>
-        </li>
-    
-        
-        <li class="archive-post-item">
-            <span class="archive-post-date">03/21</span>
-            <a class="archive-post-title" href="/2024/03/21/hello-world/">Hello World</a>
-        </li>
-    
-    </div>
-</div>
-
-        <div class="sidebar-panel-tags">
-    <div class="sidebar-tags-name">
-        
-            <span class="sidebar-tag-name" data-tags="Log">
-                <span class="iconfont-archer">&#xe606;</span>
-                Log
-            </span>
-        
-            <span class="sidebar-tag-name" data-tags="Project">
-                <span class="iconfont-archer">&#xe606;</span>
-                Project
-            </span>
-        
-    </div>
-    <div class="iconfont-archer sidebar-tags-empty">&#xe678;</div>
-    <div class="tag-load-fail" style="display: none; color: #ccc; font-size: 0.6rem;">
-        缺失模块，请参考主题文档进行安装配置：https://github.com/fi3ework/hexo-theme-archer#%E5%AE%89%E8%A3%85%E4%B8%BB%E9%A2%98
-    </div> 
-    <div class="sidebar-tags-list"></div>
-</div>
-
-        <div class="sidebar-panel-categories">
-    <div class="sidebar-categories-name">
-    
-    </div>
-    <div class="iconfont-archer sidebar-categories-empty">&#xe678;</div>
-    <div class="sidebar-categories-list"></div>
-</div>
-
-    </div>
-</div>
-
-        <!-- site-meta -->
-        <script>
-    var siteMetaRoot = "/"
-    if (siteMetaRoot === "undefined") {
-        siteMetaRoot = '/'
-    }
-    var siteMeta = {
-        url: "http://example.com",
-        root: siteMetaRoot,
-        author: "John Doe"
-    }
-</script>
-
-        <!-- import experimental options here -->
-        <!-- Custom Font -->
-
-
-        <!-- main func -->
-        <script src="/scripts/main.js?v=20211217"></script>
-        <!-- dark mode -->
-        <script src="/scripts/dark.js?v=20211217"></script>
-        <!-- fancybox -->
-        <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js" defer></script>
-        <!-- algolia -->
-        
-        <!-- busuanzi -->
-        
-            <script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
-        
-        <!-- CNZZ -->
-        
-        <!-- async load share.js -->
-        
-        <!-- mermaid -->
-        
-    </body>
+        <footer class="site-footer">
+          <p>Contact: <a href="mailto:3115587L@student.gla.ac.uk">3115587L@student.gla.ac.uk</a></p>
+          <p>© 2026 Junle Li</p>
+        </footer>
+      </div>
+    </main>
+  </body>
 </html>
