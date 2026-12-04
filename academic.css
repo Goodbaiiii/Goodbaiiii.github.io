@@ -495,3 +495,40 @@ a:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+.error-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem;
+}
+
+.error-card {
+  width: min(560px, 100%);
+  text-align: center;
+}
+
+.error-code {
+  margin: 0 0 0.4rem;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.error-card h1 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.15;
+}
+
+.error-card p:not(.error-code) {
+  margin: 1rem 0 1.35rem;
+  color: var(--muted);
+}
+
+.error-card a {
+  font-weight: 650;
+}
